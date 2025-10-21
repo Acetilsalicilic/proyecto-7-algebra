@@ -1,6 +1,11 @@
 # Proyecto Álgebra
 Éste proyecto implementa una calculadora que trabaja con números complejos, ofrecienco una interfaz que permite introducir dos números complejos en cualquiera de sus representaciones: binómica, polar y exponencial, y ofrece realizar todas las operaciones definidas para éstos. Además, presenta los vectores que representa cada número complejo en el plano de Argand.
 
+> Para los miembros del equio: **Chequen _equipo.md_** para instrucciones de cómo trabajar
+
+## Instalar y ejecutar
+> TODO: intrucciones para hacerlo funcionar
+
 ## Capacidades:
 - Ingresar dos números complejos como operandos en cualquiera de sus representaciones (ver las [formas de representación](#formato-de-complejos)).
 - Observar en el plano de Argand ambos operandos.
