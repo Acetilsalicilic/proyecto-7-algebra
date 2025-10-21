@@ -31,7 +31,6 @@ def analizar_angulo(s: str) -> float:
             angulo = float(eval(s)) if s else 1
         except SyntaxError:
             raise ErrorAnalisis(razon=f'Sintaxis inválida "{s}"')
-
     
     if rad:
         return angulo * math.pi
@@ -72,9 +71,6 @@ def desde_polar(s: str) -> Polar:
     angulo_s = angulo_s.replace('cis(', '')
     angulo_s = angulo_s.replace(')', '')
 
-    print('angulo_s > ', angulo_s)
-    print('radio_s > ', radio_s)
-
     angulo = analizar_angulo(angulo_s)
     radio = float(eval(radio_s)) if radio_s else 1
 
@@ -82,7 +78,15 @@ def desde_polar(s: str) -> Polar:
 
 
 def desde_exponencial(s: str) -> Exponencial:
-    pass
+    radio_s, angulo_s = re.split(r'(?=e\^)', s)
+
+    radio = float(eval(radio_s)) if radio_s else 1
+
+    angulo_s = angulo_s.replace('e^(', '')
+    angulo_s = angulo_s.replace(')', '')
+    angulo = analizar_angulo(angulo_s)
+
+    return Exponencial(radio, angulo)
 
 def a_complejo(s: str) -> Binomica | Polar | Exponencial:
     s = s.lower()
