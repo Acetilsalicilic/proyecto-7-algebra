@@ -1,7 +1,8 @@
 import pytest
-from calculo.Representaciones import Binomica
+from calculo.Representaciones import Binomica, Polar
 from calculo.analisis import a_complejo
 from calculo.excepciones import ErrorAnalisis
+import math
 
 
 @pytest.mark.parametrize("parametro", [
@@ -24,3 +25,13 @@ def test_binomica_int(parametro):
 def test_binomica_vacio(entrada_invalida):
     with pytest.raises(ErrorAnalisis):
         a_complejo(entrada_invalida)
+
+
+@pytest.mark.parametrize("parametro", [
+    (Polar(1, 2*math.pi), "cis(2pi)"),
+    (Polar(2, math.pi), "2cis(pi)")
+])
+def test_polar_literal(parametro):
+    objetivo, s = parametro
+    res = a_complejo(s)
+    assert res == objetivo
