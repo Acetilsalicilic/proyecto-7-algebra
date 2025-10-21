@@ -6,7 +6,7 @@ from calculo.excepciones import ErrorAnalisis
 
 def desde_binomica(s: str) -> Binomica:
     if not s:
-        raise ErrorAnalisis()
+        raise ErrorAnalisis(razon='El string de entrada está vacío')
     
     secciones = re.split(r'(?<=\d)(?=[+-])', s)
     real = 0.0
@@ -24,7 +24,10 @@ def desde_binomica(s: str) -> Binomica:
             else:
                 imag = float(seccion) * signo
         else:
-            real = float(seccion) * signo if seccion else 0.0
+            try:
+                real = float(seccion) * signo if seccion else 0.0
+            except:
+                raise ErrorAnalisis(razon='No se puede convertr a float')
     
     return Binomica(real, imag)
 
