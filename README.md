@@ -40,7 +40,7 @@ Los números complejos se pueden introducir y visualizar en los formatos siguien
 
 La forma estándar es:
 $a + bi$
-Donde puede omitirse tanto _a_ como _b_, pero no ambas.
+Donde puede omitirse tanto $a$ como $bi$, pero no ambas.
 
 ### Polar
 
