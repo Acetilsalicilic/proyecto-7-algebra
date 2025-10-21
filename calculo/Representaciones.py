@@ -1,5 +1,7 @@
 from dataclasses import dataclass
 
+from calculo.excepciones import ErrorRepresentacion
+
 
 @dataclass(frozen=True)
 class Binomica:
@@ -30,6 +32,10 @@ class Exponencial:
 class Polar:
     radio: float
     angulo: float
+
+    def __post_init__(self):
+        if self.radio < 0:
+            raise ErrorRepresentacion(razon='El radio de la forma polar no puede ser negativo')
 
     def __int__(self):
         raise TypeError("Representación exponencial no puede convertirse a entero")
