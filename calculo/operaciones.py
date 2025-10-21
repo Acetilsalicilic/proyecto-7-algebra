@@ -1,6 +1,7 @@
-from Representaciones import Binomica, Polar, Exponencial
+from calculo.Representaciones import Binomica, Polar, Exponencial
 from calculo.Resultado import Resultado
-from Operacion_E import Operacion
+from calculo.Operacion_E import Operacion
+from calculo.excepciones import ErrorOperacion
 
 # ============================================================================
 # OPERACIONES BINÓMICAS
@@ -10,8 +11,9 @@ def binomica_suma(z1: Binomica, z2: Binomica) -> Resultado:
     w1 = Binomica(z1.real + z2.real, z1.imag + z2.imag)
     return Resultado(w1, (z1, z2), Operacion.SUMA)
 
-def binomica_resta(z1: Binomica, z2: Binomica) -> Binomica:
-    pass
+def binomica_resta(z1: Binomica, z2: Binomica) -> Resultado:
+    w1 = Binomica(z1.real - z2.real, z1.imag - z2.imag)
+    return Resultado(w1, (z1, z2), Operacion.RESTA)
 
 def binomica_multiplicacion(z1: Binomica, z2: Binomica) -> Binomica:
     pass
@@ -26,8 +28,9 @@ def binomica_conjugado(z: Binomica) -> Binomica:
 # OPERACIONES POLARES
 # ============================================================================
 
-def polar_multiplicacion(z1: Polar, z2: Polar) -> Polar:
-    pass
+def polar_multiplicacion(z1: Polar, z2: Polar) -> Resultado:
+    w = Polar(z1.radio * z2.radio, z1.angulo + z2.angulo)
+    return Resultado(w, (z1, z1), Operacion.MULTIPLICACION)
 
 def polar_division(z1: Polar, z2: Polar) -> Polar:
     pass
@@ -84,10 +87,39 @@ dic_operaciones = {
     (Exponencial, Operacion.DIVISION): exponencial_division,
 }
 
-def operar(z1: Binomica | Polar | Exponencial, z2: Binomica | Polar | Exponencial, operacion: tuple) -> Resultado | list[Resultado]:
-    funcion = dic_operaciones.get(operacion, None)
+def operar(z1: Binomica | Polar | Exponencial, z2: Binomica | Polar | Exponencial, codigo_operacion: Operacion) -> list[Resultado]:
+    tipo = None
+    if type(z1) == type(z2):
+        tipo = type(z1)
+    else:
+        tipo = Binomica
+    
+    # hacer que la operación suceda, aunque no esté definida para el tipo
+    funcion = dic_operaciones.get((tipo, codigo_operacion), None)
+
+    if not funcion:
+        funcion = dic_operaciones.get((Binomica, codigo_operacion), None)
+    
+    if not funcion:
+        funcion = dic_operaciones.get((Polar, codigo_operacion), None)
+    
+    if not funcion:
+        funcion = dic_operaciones.get((Exponencial, codigo_operacion), None)
+    
+    if not funcion:
+        raise ErrorOperacion(razon=f'La operación solicitada ({codigo_operacion}) no existe')
+    
 
     if funcion:
-        return funcion(z1, z2)
+        # asegurarnos que el tipo del resultado esperado corresponda
+        res = funcion(z1, z2)
+        if type(res) == Resultado:
+            res.convertir_coordinado(tipo)
+            return [res]
+        else:
+            for resultado in res:
+                resultado.convertir_coordinado(tipo)
+                return res
+            
     else:
         raise TypeError('La operación requerida no existe')
