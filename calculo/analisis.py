@@ -1,7 +1,42 @@
 from calculo.Representaciones import Binomica, Exponencial, Polar
 import re
+import math
 
 from calculo.excepciones import ErrorAnalisis
+
+
+def analizar_angulo(s: str) -> float:
+    if not s:
+        raise ErrorAnalisis(razon='El string de ángulo está vacío')
+    
+    angulo = 0.0
+    rad = True
+
+    if '°' in s:
+        s = s.replace('°', '')
+        if not s:
+            raise ErrorAnalisis(razon='Grados sexagesimales sin literal numérica')
+        rad = False
+    elif 'pi' in s or 'π' in s:
+        s = s.replace('pi', '')
+        s = s.replace('π', '')
+        rad = True
+    else:
+        raise ErrorAnalisis(razon=f'Sintaxis de ángulo inválida: "{s}"')
+    
+    try:
+        angulo = float(s) if s else 1
+    except:
+        try:
+            angulo = float(eval(s)) if s else 1
+        except SyntaxError:
+            raise ErrorAnalisis(razon=f'Sintaxis inválida "{s}"')
+
+    
+    if rad:
+        return angulo * math.pi
+    else:
+        return angulo * (math.pi / 180)
 
 
 def desde_binomica(s: str) -> Binomica:
@@ -33,7 +68,18 @@ def desde_binomica(s: str) -> Binomica:
 
 
 def desde_polar(s: str) -> Polar:
-    pass
+    radio_s, angulo_s = re.split(r'(?=cis)', s)
+    angulo_s = angulo_s.replace('cis(', '')
+    angulo_s = angulo_s.replace(')', '')
+
+    print('angulo_s > ', angulo_s)
+    print('radio_s > ', radio_s)
+
+    angulo = analizar_angulo(angulo_s)
+    radio = float(eval(radio_s)) if radio_s else 1
+
+    return Polar(radio, angulo)
+
 
 def desde_exponencial(s: str) -> Exponencial:
     pass
