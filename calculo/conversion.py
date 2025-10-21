@@ -1,4 +1,4 @@
-from Representaciones import Binomica, Polar, Exponencial
+from calculo.Representaciones import Binomica, Polar, Exponencial
 
 def binomica_a_polar(z: Binomica) -> Polar:
     pass

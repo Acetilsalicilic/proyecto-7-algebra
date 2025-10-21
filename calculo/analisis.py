@@ -1,8 +1,9 @@
 from calculo.Representaciones import Binomica, Exponencial, Polar
+from calculo.excepciones import ErrorAnalisis
+
 import re
 import math
 
-from calculo.excepciones import ErrorAnalisis
 
 
 def analizar_angulo(s: str) -> float:
