@@ -53,9 +53,8 @@ $\theta$ puede representarse ya sea con un valor conocido, como sería $0.25$m o
 
 La forma exponencial debe seguir la siguiente estructura: 
 - $re^{(\theta\pi i)}$ para radianes.
-- $re^{(\theta° i)}$ para grados sexagesimales.
 
-Donde _r_ es la magnitud del vector, y $\theta$ es el ángulo-
+Donde _r_ es la magnitud del vector, y $\theta$ es el ángulo.
 
 De igual forma, si $r = 1$, entonces _r_ puede omitrse y la estructura queda como $e^{(\theta i)}$.
 
