@@ -36,7 +36,7 @@ def polar_potencia(z: Polar, n: int) -> Polar:
     pass
 
 '''
-En este caso, deve devolver list[Resultado]
+En este caso, debe devolver list[Resultado]
 '''
 def polar_raiz(z: Polar, n: int, k: int = 0) -> list[Resultado]:
     pass
@@ -51,6 +51,14 @@ def exponencial_multiplicacion(z1: Exponencial, z2: Exponencial) -> Exponencial:
 def exponencial_division(z1: Exponencial, z2: Exponencial) -> Exponencial:
     pass
 
+def polar_potencia(z: Polar, n: int) -> Polar:
+    pass
+
+'''
+En este caso, debe devolver list[Resultado]
+'''
+def polar_raiz(z: Polar, n: int, k: int = 0) -> list[Resultado]:
+    pass
 
 
 # ============================================================================
