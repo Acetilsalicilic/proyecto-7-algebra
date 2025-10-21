@@ -38,30 +38,28 @@ Los números complejos se pueden introducir y visualizar en los formatos siguien
 
 ### Binómica
 
-La forma estándar es:
-$a + bi$
-Donde puede omitirse tanto $a$ como $bi$, pero no ambas.
+La forma estándar es: `a + bi`, donde puede omitirse tanto `a` como `bi`, pero no ambas.
 
 ### Polar
 
 La forma polar sigue la siguiente estructura: 
-- $r cis(\theta\pi)$ ó $r cis(\theta pi)$ para radianes.
-- $r cis(\theta^\circ)$ para grados sexagesimales.
+- `r cis(θπ)` ó `r cis(θpi)` para radianes.
+- `r cis(θ°)` para grados sexagesimales.
 
 Donde _r_ es el radio (magnitud del vector), y $\theta$ es el ángulo.
 
-Si $r = 1$, entonces puede omitirse _r_, teniendo la forma $cis(\theta)$ Además, para representar la constante de pi se puede usar tanto la literal `pi` o el símbolo `π`. Además, **el valor de _r_ debe ser positivo**.
+Si $r = 1$, entonces puede omitirse _r_, teniendo la forma `cis(θ)` Además, para representar la constante de pi se puede usar tanto la literal `pi` o el símbolo `π`. Además, **el valor de _r_ debe ser positivo**.
 
-$\theta$ puede representarse ya sea con un valor conocido, como sería $0.25$m o con un cociente simple como $2/3$. La expresión será evaluada y el valor será utilizado.
+$\theta$ puede representarse ya sea con un valor conocido, como sería `0.25` o con un cociente simple como `2/3`. La expresión será evaluada y el valor será utilizado.
 
 ### Exponencial
 
 La forma exponencial debe seguir la siguiente estructura: 
-- $re^{(\theta\pi i)}$ para radianes.
+- `r e^(θπ)` para radianes,
 
 Donde _r_ es la magnitud del vector, y $\theta$ es el ángulo.
 
-De igual forma, si $r = 1$, entonces _r_ puede omitrse y la estructura queda como $e^{(\theta i)}$.
+De igual forma, si $r = 1$, entonces _r_ puede omitrse y la estructura queda como `e^(θπ)`.
 
 $\theta$ puede representarse con un valor conocido o una fracción, de la misma manera que en la forma Polar.
 
