@@ -1,5 +1,5 @@
 import pytest
-from calculo.Representaciones import Binomica, Polar
+from calculo.Representaciones import Binomica, Exponencial, Polar
 from calculo.analisis import a_complejo
 from calculo.excepciones import ErrorAnalisis
 import math
@@ -62,6 +62,26 @@ def test_polar_grados(parametro):
     (Polar(2, math.pi * (3/2)), "2cis(3/2pi)")
 ])
 def test_polar_radianes_div(parametro):
+    objetivo, s = parametro
+    res = a_complejo(s)
+    assert res == objetivo
+
+
+@pytest.mark.parametrize("parametro", [
+    (Exponencial(2, 0), "2e^(2pi)"),
+    (Exponencial(1, math.pi), "e^(pi)")
+])
+def test_exp_literal(parametro):
+    objetivo, s = parametro
+    res = a_complejo(s)
+    assert res == objetivo
+
+
+@pytest.mark.parametrize("parametro", [
+    (Exponencial(2, 0), "2e^(2π)"),
+    (Exponencial(1, math.pi), "e^(π)")
+])
+def test_exp_pi(parametro):
     objetivo, s = parametro
     res = a_complejo(s)
     assert res == objetivo
