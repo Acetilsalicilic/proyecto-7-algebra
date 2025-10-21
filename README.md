@@ -1,4 +1,4 @@
-# Proyecto 7 - Álgebra
+# Proyecto Álgebra
 Éste proyecto implementa una calculadora que trabaja con números complejos, ofrecienco una interfaz que permite introducir dos números complejos en cualquiera de sus representaciones: binómica, polar y exponencial, y ofrece realizar todas las operaciones definidas para éstos. Además, presenta los vectores que representa cada número complejo en el plano de Argand.
 
 ## Capacidades:
@@ -40,7 +40,7 @@ Donde puede omitirse tanto _a_ como _b_, pero no ambas.
 ### Polar
 
 La forma polar sigue la siguiente estructura: 
-- $r cis(\theta\pi)$ para radianes.
+- $r cis(\theta\pi)$ ó $r cis(\theta pi)$ para radianes.
 - $r cis(\theta^\circ)$ para grados sexagesimales.
 
 Donde _r_ es el radio (magnitud del vector), y $\theta$ es el ángulo.
