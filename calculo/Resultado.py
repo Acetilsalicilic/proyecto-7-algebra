@@ -26,14 +26,14 @@ class Resultado:
     # El nombre del método usaro
     __metodo_usado = None
 
-    def __init__(self, z: Binomica | Polar | Exponencial, operandos: tuple, operacion: Operacion, metodo_usado=None) -> None:
+    def __init__(self, w: Binomica | Polar | Exponencial, operandos: tuple, operacion: Operacion, metodo_usado=None) -> None:
         self.__resultado = dict()
 
-        self.__resultado[Binomica] = convertir_a(z, Binomica)
-        self.__resultado[Polar] = convertir_a(z, Polar)
-        self.__resultado[Exponencial] = convertir_a(z, Exponencial)
+        self.__resultado[Binomica] = convertir_a(w, Binomica)
+        self.__resultado[Polar] = convertir_a(w, Polar)
+        self.__resultado[Exponencial] = convertir_a(w, Exponencial)
 
-        self.__coordinado = z
+        self.__coordinado = w
 
         self.__operandos = operandos
 
