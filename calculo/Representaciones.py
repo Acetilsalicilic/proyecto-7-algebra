@@ -1,5 +1,6 @@
 from dataclasses import dataclass
 import math
+from fractions import Fraction
 from calculo.excepciones import ErrorRepresentacion
 
 
@@ -16,6 +17,12 @@ class Binomica:
             return int(self.real)
         except:
             raise ValueError("La parte real no es entera")
+    
+    def __str__(self) -> str:
+        real = Fraction(self.real).limit_denominator(8)
+        imag = Fraction(self.imag).limit_denominator(8)
+
+        return f'{real:.2f}{"+" if imag >= 0 else ""}{imag}i'
 
 
 
@@ -33,6 +40,11 @@ class Exponencial:
 
     def __int__(self):
         raise TypeError("Representación exponencial no puede convertirse a entero")
+    
+    def __str__(self) -> str:
+        radio = Fraction(self.radio).limit_denominator(8)
+        angulo = Fraction(self.angulo / math.pi).limit_denominator(8)
+        return f'{radio}e^({angulo}π)'
 
 
 @dataclass(frozen=True)
@@ -49,3 +61,8 @@ class Polar:
 
     def __int__(self):
         raise TypeError("Representación exponencial no puede convertirse a entero")
+
+    def __str__(self) -> str:
+        radio = Fraction(self.radio).limit_denominator(8)
+        angulo = Fraction(self.angulo / math.pi).limit_denominator(8)
+        return f'{radio}cis({angulo}π)'
