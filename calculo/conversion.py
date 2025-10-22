@@ -1,22 +1,37 @@
 from calculo.Representaciones import Binomica, Polar, Exponencial
+import math
+
+from calculo.multiplos import obtener_angulo
 
 def binomica_a_polar(z: Binomica) -> Polar:
-    pass
+    radio = math.sqrt(z.real**2 + z.imag**2)
+    angulo = obtener_angulo(z.real, z.imag)
+
+    return Polar(radio, angulo)
 
 def binomica_a_exponencial(z: Binomica) -> Exponencial:
-    pass
+    radio = math.sqrt(z.real**2 + z.imag**2)
+    angulo = obtener_angulo(z.real, z.imag)
+
+    return Exponencial(radio, angulo)
 
 def polar_a_binomica(z: Polar) -> Binomica:
-    pass
+    x = z.radio * math.cos(z.angulo)
+    y = z.radio * math.sin(z.angulo)
+
+    return Binomica(x, y)
 
 def polar_a_exponencial(z: Polar) -> Exponencial:
-    pass
+    return Exponencial(z.radio, z.angulo)
 
 def exponencial_a_binomica(z: Exponencial) -> Binomica:
-    pass
+    real = z.radio * math.cos(z.angulo)
+    imag = z.radio * math.sin(z.angulo)
+
+    return Binomica(real, imag)
 
 def exponencial_a_polar(z: Exponencial) -> Polar:
-    pass
+    return Polar(z.radio, z.angulo)
 
 
 dic_conversion = {
