@@ -1,67 +1,94 @@
+import math
 from calculo.Representaciones import Binomica, Polar, Exponencial
 from calculo.Resultado import Resultado
 from calculo.Operacion_E import Operacion
+from calculo.conversion import convertir_a
 from calculo.excepciones import ErrorOperacion
 
 # ============================================================================
 # OPERACIONES BINÓMICAS
 # ============================================================================
 
-def binomica_suma(z1: Binomica, z2: Binomica) -> Resultado:
-    w1 = Binomica(z1.real + z2.real, z1.imag + z2.imag)
-    return Resultado(w1, (z1, z2), Operacion.SUMA)
+def binomica_suma(z1: Binomica, z2: Binomica) -> list[Binomica]:
+    return [Binomica(z1.real + z2.real, z1.imag + z2.imag)]
+    
 
-def binomica_resta(z1: Binomica, z2: Binomica) -> Resultado:
-    w1 = Binomica(z1.real - z2.real, z1.imag - z2.imag)
-    return Resultado(w1, (z1, z2), Operacion.RESTA)
+def binomica_resta(z1: Binomica, z2: Binomica) -> list[Binomica]:
+    return [Binomica(z1.real - z2.real, z1.imag - z2.imag)]
 
-def binomica_multiplicacion(z1: Binomica, z2: Binomica) -> Binomica:
-    pass
+def binomica_multiplicacion(z1: Binomica, z2: Binomica) -> list[Binomica]:
+    return [Binomica(z1.real*z2.real - z1.imag*z2.imag, z1.real*z2.imag + z1.imag*z2.real)]
 
-def binomica_division(z1: Binomica, z2: Binomica) -> Binomica:
-    pass
+def binomica_division(z1: Binomica, z2: Binomica) -> list[Binomica]:
+    divisor = z2.real**2 + z2.imag**2
+    if divisor == 0:
+        raise ErrorOperacion(razon='El divisor es cero')
+    
+    return [Binomica((z1.real*z2.real + z1.imag*z2.imag) / divisor, (z1.imag*z2.real - z1.real*z2.imag) / divisor)]
 
-def binomica_conjugado(z: Binomica) -> Binomica:
-    pass
+def binomica_conjugado(z1: Binomica, z2 = None) -> list[Binomica]:
+    return [Binomica(z1.real, -z1.imag)]
 
 # ============================================================================
 # OPERACIONES POLARES
 # ============================================================================
 
-def polar_multiplicacion(z1: Polar, z2: Polar) -> Resultado:
-    w = Polar(z1.radio * z2.radio, z1.angulo + z2.angulo)
-    return Resultado(w, (z1, z1), Operacion.MULTIPLICACION)
+def polar_multiplicacion(z1: Polar, z2: Polar) -> list[Polar]:
+    return [Polar(z1.radio * z2.radio, z1.angulo + z2.angulo)]
+    
 
-def polar_division(z1: Polar, z2: Polar) -> Polar:
-    pass
+def polar_division(z1: Polar, z2: Polar) -> list[Polar]:
+    if z2.radio == 0:
+        raise ErrorOperacion(razon='el radio de z2 es cero')
+    return [Polar(z1.radio / z2.radio, z1.angulo - z2.angulo)]
 
-def polar_potencia(z: Polar, n: int) -> Polar:
-    pass
 
-'''
-En este caso, debe devolver list[Resultado]
-'''
-def polar_raiz(z: Polar, n: int, k: int = 0) -> list[Resultado]:
-    pass
+def polar_potencia(z1: Polar, z2: Polar) -> list[Polar]:
+    z2_b = convertir_a(z2, Binomica)
+    n = int(z2_b)
+    
+    return [Polar(z1.radio ** n, z1.angulo * n)]
+
+
+def polar_raiz(z1: Polar, z2: Polar) -> list[Polar]:
+    z2_b = convertir_a(z2, Binomica)
+    n = int(z2_b)
+    
+    k = list(range(0, n))
+
+    w = list()
+    for elem in k:
+        w.append(Polar(z1.radio ** (1/n), (z1.angulo + 2 * math.pi * elem) / n))
+    return w
+
 
 # ============================================================================
 # OPERACIONES EXPONENCIALES
 # ============================================================================
 
-def exponencial_multiplicacion(z1: Exponencial, z2: Exponencial) -> Exponencial:
-    pass
+def exponencial_multiplicacion(z1: Exponencial, z2: Exponencial) -> list[Exponencial]:
+    return [Exponencial(z1.radio*z2.radio, z1.angulo+z2.angulo)]
 
-def exponencial_division(z1: Exponencial, z2: Exponencial) -> Exponencial:
-    pass
+def exponencial_division(z1: Exponencial, z2: Exponencial) -> list[Exponencial]:
+    if z2.radio == 0:
+        raise ErrorOperacion(razon='el radio de z2 es cero')
+    return [Exponencial(z1.radio/z2.radio, z1.angulo - z2.angulo)]
 
-def polar_potencia(z: Polar, n: int) -> Polar:
-    pass
+def exponencial_potencia(z1: Polar, z2: Polar) -> list[Exponencial]:
+    z2_b = convertir_a(z2, Binomica)
+    n = int(z2_b)
+    return [Exponencial(z1.radio ** n, z1.angulo * n)]
 
-'''
-En este caso, debe devolver list[Resultado]
-'''
-def polar_raiz(z: Polar, n: int, k: int = 0) -> list[Resultado]:
-    pass
+def exponencial_raiz(z1: Exponencial, z2: Exponencial) -> list[Exponencial]:
+    z2_b = convertir_a(z2, Binomica)
+    n = int(z2_b)
+    
+    k = list(range(0, n))
+
+    w = list()
+    for elem in k:
+        w.append(Exponencial(z1.radio ** (1/n), (z1.angulo + 2 * math.pi * elem) / n))
+    return w
 
 
 # ============================================================================
@@ -87,6 +114,7 @@ dic_operaciones = {
     (Exponencial, Operacion.DIVISION): exponencial_division,
 }
 
+
 def operar(z1: Binomica | Polar | Exponencial, z2: Binomica | Polar | Exponencial, codigo_operacion: Operacion) -> list[Resultado]:
     tipo = None
     if type(z1) == type(z2):
@@ -99,27 +127,29 @@ def operar(z1: Binomica | Polar | Exponencial, z2: Binomica | Polar | Exponencia
 
     if not funcion:
         funcion = dic_operaciones.get((Binomica, codigo_operacion), None)
+        tipo = Binomica
     
     if not funcion:
         funcion = dic_operaciones.get((Polar, codigo_operacion), None)
+        tipo = Polar
     
     if not funcion:
         funcion = dic_operaciones.get((Exponencial, codigo_operacion), None)
+        tipo = Exponencial
     
     if not funcion:
         raise ErrorOperacion(razon=f'La operación solicitada ({codigo_operacion}) no existe')
     
+    # asegurarnos que el tipo del resultado esperado corresponda
+    z1_c = convertir_a(z1, tipo)
+    z2_c = convertir_a(z2, tipo)
 
-    if funcion:
-        # asegurarnos que el tipo del resultado esperado corresponda
-        res = funcion(z1, z2)
-        if type(res) == Resultado:
-            res.convertir_coordinado(tipo)
-            return [res]
-        else:
-            for resultado in res:
-                resultado.convertir_coordinado(tipo)
-                return res
-            
-    else:
-        raise TypeError('La operación requerida no existe')
+    w = funcion(z1_c, z2_c)
+    # Crear el resutado
+    lista_resultado = [Resultado(w1, (z1, z2), codigo_operacion, funcion) for w1 in w]
+    
+    # convertir el coordinado
+    for w1 in lista_resultado:
+        w1.convertir_coordinado(tipo)
+    
+    return lista_resultado
