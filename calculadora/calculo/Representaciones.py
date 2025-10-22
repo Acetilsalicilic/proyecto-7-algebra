@@ -1,7 +1,7 @@
 from dataclasses import dataclass
 import math
 from fractions import Fraction
-from calculo.excepciones import ErrorRepresentacion
+from ..calculo.excepciones import ErrorRepresentacion
 
 
 @dataclass(frozen=True)

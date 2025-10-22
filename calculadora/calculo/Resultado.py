@@ -9,9 +9,9 @@ Contiene los resultados en todos los formatos:
 Además, la información necesaria para recrear, usando LaTeX, la operación
 que se llevó a cabo.
 '''
-from calculo.Representaciones import Binomica, Polar, Exponencial
-from calculo.conversion import convertir_a
-from calculo.Operacion_E import Operacion
+from ..calculo.Representaciones import Binomica, Polar, Exponencial
+from ..calculo.conversion import convertir_a
+from ..calculo.Operacion_E import Operacion
 
 
 class Resultado:

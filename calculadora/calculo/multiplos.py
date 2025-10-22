@@ -1,5 +1,5 @@
 from math import atan, pi
-from calculo.excepciones import ErrorOperacion
+from ..calculo.excepciones import ErrorOperacion
 
 
 def obtener_angulo(real: float, imag: float) -> float:

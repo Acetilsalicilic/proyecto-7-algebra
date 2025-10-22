@@ -1,9 +1,9 @@
 import math
-from calculo.Representaciones import Binomica, Polar, Exponencial
-from calculo.Resultado import Resultado
-from calculo.Operacion_E import Operacion
-from calculo.conversion import convertir_a
-from calculo.excepciones import ErrorOperacion
+from ..calculo.Representaciones import Binomica, Polar, Exponencial
+from ..calculo.Resultado import Resultado
+from ..calculo.Operacion_E import Operacion
+from ..calculo.conversion import convertir_a
+from ..calculo.excepciones import ErrorOperacion
 
 # ============================================================================
 # OPERACIONES BINÓMICAS

@@ -4,7 +4,37 @@
 > Para los miembros del equio: **Chequen _equipo.md_** para instrucciones de cómo trabajar
 
 ## Instalar y ejecutar
-> TODO: intrucciones para hacerlo funcionar
+
+### Instalación - dependencias
+
+Las dependencias son:
+- python (versión 3.13)
+- matplotlib
+- pytest
+
+### Windows
+1. Instalar python (en la tienda de microsoft está gratis)
+2. Comprobar si python está correctamente instalado: `$ python --version`
+3. Una vez instalado, las dependencias se instalan usando: `$ pip install matplotlib pytest`
+
+### Linux
+1. Instalar python usando el gestor de paquetes de la distro específica
+2. Comprobar si python está instalado: `$ python --version`
+3. Una vez instalado, las dependencias se instalan usando: `$ pip install matplotlib pytest`
+
+### Usando ambientes virtuales
+Depende del gestor de ambientes específico es que debes obtener las dependencias adecuadas.
+
+### Instalación - proyecto
+Usando git:
+1. Clonar el repositorio usando `$ git clone <url>`
+2. Entrar al directorio raíz. Desde ahí, se puede ejecutar.
+
+### Ejecución - CLI
+Para ejecutar la calculadora en la terminal, se debe ejecutar el siguiente comando estando en la raíz del proyecto. Después, se debe ejecutar el comando `$ python -m calculadora --cli`
+
+### Ejecución --GUI
+De manera similar, para ejecutar la calculadora en modo GUI, el comando es: `$ python -m calculadora --cli`
 
 ## Capacidades:
 - Ingresar dos números complejos como operandos en cualquiera de sus representaciones (ver las [formas de representación](#formato-de-complejos)).

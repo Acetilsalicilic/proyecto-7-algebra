@@ -1,8 +1,8 @@
-from calculo import operaciones
-from calculo.Operacion_E import Operacion
-from calculo.analisis import a_complejo
-from calculo.operaciones import operar
-from graficos.argand import graficar_en_argand
+from ..calculo import operaciones
+from ..calculo.Operacion_E import Operacion
+from ..calculo.analisis import a_complejo
+from ..calculo.operaciones import operar
+from ..graficos.argand import graficar_en_argand
 
 codigos_salida = ['q', 'exit', 'quit', 'salir']
 

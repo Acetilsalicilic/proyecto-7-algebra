@@ -1,5 +1,5 @@
-from calculo.Representaciones import Binomica, Exponencial, Polar
-from calculo.excepciones import ErrorAnalisis
+from ..calculo.Representaciones import Binomica, Exponencial, Polar
+from ..calculo.excepciones import ErrorAnalisis
 
 import re
 import math

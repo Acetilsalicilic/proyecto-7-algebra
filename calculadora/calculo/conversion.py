@@ -1,7 +1,8 @@
-from calculo.Representaciones import Binomica, Polar, Exponencial
+from ..calculo.Representaciones import Binomica, Polar, Exponencial
+from ..calculo.multiplos import obtener_angulo
+
 import math
 
-from calculo.multiplos import obtener_angulo
 
 def binomica_a_polar(z: Binomica) -> Polar:
     radio = math.sqrt(z.real**2 + z.imag**2)

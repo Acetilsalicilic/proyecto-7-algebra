@@ -1,8 +1,9 @@
-from calculo.Resultado import Resultado
-from calculo.Representaciones import Binomica, Exponencial, Polar
+from ..calculo.Resultado import Resultado
+from ..calculo.Representaciones import Binomica, Exponencial, Polar
+from ..calculo.conversion import convertir_a
+
 import matplotlib.pyplot as plt
 
-from calculo.conversion import convertir_a
 
 
 def graficar_en_argand(z1_a, z2_a, resultados: list[Resultado]):
