@@ -85,6 +85,7 @@ def desde_exponencial(s: str) -> Exponencial:
 
     angulo_s = angulo_s.replace('e^(', '')
     angulo_s = angulo_s.replace(')', '')
+    angulo_s = angulo_s.replace('i', '')
     angulo = analizar_angulo(angulo_s)
 
     return Exponencial(radio, angulo)
